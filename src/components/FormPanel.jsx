@@ -25,10 +25,27 @@ function FormPanel({ onResults }) {
   };
 
   const handleSave = async () => {
-    const scenario_name = prompt("Enter scenario name:");
-    if (!scenario_name) return;
-    alert("Scenario saved: " + scenario_name);
+  const scenario_name = prompt("Enter scenario name:");
+  if (!scenario_name) return;
+
+  // Build scenario object
+  const scenarioData = {
+    scenario_name,
+    ...inputs  // all input fields
   };
+
+  try {
+    const response = await saveScenario(scenarioData); // call backend
+    if (response.status === "success") {
+      alert("Scenario saved successfully!");
+    } else {
+      alert("Failed to save scenario");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Error saving scenario. Make sure backend is running.");
+  }
+};
 
   const styles = {
     inputGroup: {
