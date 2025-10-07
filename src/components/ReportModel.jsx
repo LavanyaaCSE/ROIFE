@@ -13,7 +13,7 @@ export default function ReportModal({ scenarioId, onClose }) {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:5000/report/generate", {
+      const res = await fetch("https://roi-be.onrender.com/report/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ scenario_id: scenarioId, email })
